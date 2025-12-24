@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta de Navidad para ti</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Georgia', serif;
+      color: #222;
+    }
+
+    .envelope {
+      width: 320px;
+      height: 200px;
+      background: #f5f5dc;
+      border: 2px solid #d4af37;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: transform 0.4s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.03);
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: #e6c99c;
+      clip-path: polygon(50% 100%, 0 0, 100% 0);
+      border-bottom: 2px solid #d4af37;
+    }
+
+    .letter {
+      display: none;
+      width: 90%;
+      max-width: 500px;
+      background: #fffaf0;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      color: #8b0000;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-style: italic;
+      color: #5a3921;
+    }
+
+    .snowflake {
+      position: absolute;
+      color: white;
+      font-size: 24px;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Efecto de nieve -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const body = document.body;
+      const flakes = '❄❅❆';
+
+      for (let i = 0; i < 30; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.innerHTML = flakes[Math.floor(Math.random() * flakes.length)];
+        snowflake.classList.add('snowflake');
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        snowflake.style.fontSize = (Math.random() * 20 + 16) + 'px';
+        snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+        body.appendChild(snowflake);
+      }
+
+      // Al hacer clic en el sobre, mostrar la carta
+      const envelope = document.querySelector('.envelope');
+      envelope.addEventListener('click', () => {
+        envelope.style.display = 'none';
+        document.querySelector('.letter').style.display = 'block';
+      });
+    });
+  </script>
+
+  <div class="envelope" id="envelope"></div>
+
+  <div class="letter" id="letter">
+    <h1>Para el amor de mi vida</h1>
+    <p>Amor puede que este año de Navidad no nos encontremos juntos, pero sé que siempre estaré contigo y tu siempre estaras conmigo, en cada momento, en cada rincón y en cada paso.</p>
+    <p>Aunque no pueda abrazarte, aunque no pueda mirarte a los ojos, ni pueda entregarte un regalo envuelto en papel brillante o al menos verte verte sonreir de la felicidad al verlo, quiero que sepas que si pudiera, te daría el mundo… y aun más.</p>
+    <p>En las noches mas oscuras no necesito la luz pues tu eres mi luna. Te extraño, y también te llevo siempre conmigo, en cada meta, en cada sueño, en cada latido.</p>
+    <p>Gracias por ser tan increible y maravillosa mi morenita . Te amo hoy, mañana y siempre.</p>
+    <p class="signature">— Att: Tu niño </p>
+  </div>
+
+</body>
+</html>
